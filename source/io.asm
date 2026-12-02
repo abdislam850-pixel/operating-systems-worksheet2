@@ -1,4 +1,5 @@
 global outb
+global inb
 
 section .text
 
@@ -8,4 +9,9 @@ outb:
     out dx, al
     ret
 
-section .note.GNU-stack noalloc noexec nowrite progbitss
+inb:
+    mov dx, [esp + 4]
+    in al, dx
+    ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
