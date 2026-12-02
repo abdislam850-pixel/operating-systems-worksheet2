@@ -1,0 +1,19 @@
+.PHONY: all run clean
+
+all: os.iso
+
+loader.o: source/loader.asm
+	nasm -f elf source/loader.asm -o loader.o
+
+kernel.elf: loader.o source/link.ld
+	ld -T source/link.ld -melf_i386 loader.o -o kernel.elf
+
+os.iso: kernel.elf iso/boot/grub/menu.lst iso/boot/grub/stage2_eltorito
+	cp kernel.elf iso/boot/kernel.elf
+	genisoimage -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4 -A os -input-charset utf8 -quiet -boot-info-table -o os.iso iso
+
+run: os.iso
+	qemu-system-i386 -nographic -boot d -cdrom os.iso -m 32 -d cpu -D logQ.txt
+
+clean:
+	rm -f loader.o kernel.elf os.iso iso/boot/kernel.elf logQ.txt

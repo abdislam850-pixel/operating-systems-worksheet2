@@ -1,0 +1,5 @@
+*.o
+*.elf
+*.iso
+logQ.txt
+.DS_Store
