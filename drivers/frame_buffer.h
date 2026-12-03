@@ -8,4 +8,5 @@ void fb_putchar(char c);
 void fb_write(const char *text);
 void fb_write_number(int number);
 
+void fb_backspace(void);
 #endif

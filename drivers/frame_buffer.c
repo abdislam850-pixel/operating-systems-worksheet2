@@ -103,3 +103,12 @@ void fb_write_number(int number)
         fb_putchar(digits[--i]);
     }
 }
+void fb_backspace(void)
+{
+    if (cursor > 0)
+    {
+        cursor--;
+        fb[cursor] = ((unsigned short)color << 8) | ' ';
+        update_cursor();
+    }
+}

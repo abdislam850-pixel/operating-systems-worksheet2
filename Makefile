@@ -1,6 +1,6 @@
 .PHONY: all run run-curses clean
 
-OBJECTS = loader.o kmain.o io.o frame_buffer.o
+OBJECTS = loader.o kmain.o io.o frame_buffer.o pic.o keyboard.o interrupts.o interrupt_asm.o
 CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -Wall -Wextra
 
 all: os.iso
@@ -32,3 +32,15 @@ run-curses: os.iso
 
 clean:
 	rm -f *.o kernel.elf os.iso iso/boot/kernel.elf logQ.txt
+
+pic.o: drivers/pic.c drivers/pic.h
+	gcc $(CFLAGS) -c $< -o $@
+
+keyboard.o: drivers/keyboard.c drivers/keyboard.h
+	gcc $(CFLAGS) -c $< -o $@
+
+interrupts.o: drivers/interrupts.c drivers/interrupts.h
+	gcc $(CFLAGS) -c $< -o $@
+
+interrupt_asm.o: drivers/interrupt_asm.asm
+	nasm -f elf $< -o $@

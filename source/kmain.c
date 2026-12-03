@@ -1,3 +1,4 @@
+#include "../drivers/interrupts.h"
 #include "../drivers/frame_buffer.h"
 
 int sum_of_three(int a, int b, int c)
@@ -36,4 +37,6 @@ void kmain(void)
     fb_move(10, 10);
     fb_set_color(14, 0);
     fb_write("Framebuffer test successful!");
+    fb_write("\n\nType something:\n");
+    interrupts_install_idt();
 }
