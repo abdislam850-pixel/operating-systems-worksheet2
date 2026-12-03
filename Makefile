@@ -1,6 +1,6 @@
 .PHONY: all run run-curses clean
 
-OBJECTS = loader.o kmain.o io.o frame_buffer.o pic.o keyboard.o interrupts.o interrupt_asm.o input_buffer.o
+OBJECTS = loader.o kmain.o io.o frame_buffer.o pic.o keyboard.o interrupts.o interrupt_asm.o input_buffer.o terminal.o
 CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -Wall -Wextra
 
 all: os.iso
@@ -46,4 +46,7 @@ interrupt_asm.o: drivers/interrupt_asm.asm
 	nasm -f elf $< -o $@
 
 input_buffer.o: drivers/input_buffer.c drivers/input_buffer.h
+	gcc $(CFLAGS) -c $< -o $@
+
+terminal.o: drivers/terminal.c drivers/terminal.h drivers/input_buffer.h drivers/frame_buffer.h
 	gcc $(CFLAGS) -c $< -o $@

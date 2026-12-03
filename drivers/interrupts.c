@@ -40,13 +40,9 @@ void interrupt_handler(void)
 {
     u8int scan_code = keyboard_read_scan_code();
     char c = keyboard_scan_code_to_ascii(scan_code);
+
     if (c != 0)
         input_buffer_add(c);
-
-    if (c == '\b')
-        fb_backspace();
-    else if (c != 0)
-        fb_putchar(c);
 
     pic_acknowledge(INTERRUPTS_KEYBOARD);
 }

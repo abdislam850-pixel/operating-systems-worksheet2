@@ -1,4 +1,5 @@
 #include "input_buffer.h"
+#include "frame_buffer.h"
 
 static char input_buffer[INPUT_BUFFER_SIZE];
 static volatile unsigned int head = 0;
@@ -22,9 +23,7 @@ char getc(void)
     __asm__ volatile ("cli" ::: "memory");
 
     while (head == tail)
-    {
         __asm__ volatile ("sti; hlt; cli" ::: "memory");
-    }
 
     c = input_buffer[tail];
     tail = (tail + 1) % INPUT_BUFFER_SIZE;
@@ -47,16 +46,23 @@ void readline(char *buffer, unsigned int size)
         c = getc();
 
         if (c == '\n')
+        {
+            fb_putchar('\n');
             break;
+        }
 
         if (c == '\b')
         {
             if (i > 0)
+            {
                 i--;
+                fb_backspace();
+            }
         }
         else if (i < size - 1)
         {
             buffer[i++] = c;
+            fb_putchar(c);
         }
     }
 
