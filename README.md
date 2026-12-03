@@ -184,6 +184,8 @@ The framebuffer wraps rather than scrolling.
 
 ### Acknowledgements for Part 2
 
-ChatGPT was used to assist with code generation, implementation,
-debugging and explanations. The code was compiled and tested
-on the UWE CSCT Cloud server using QEMU.
+I used lecture materials, Google and YouTube to help with
+understanding the topics covered in this worksheet. I also
+used ChatGPT for coding assistance, explanations and
+troubleshooting. The code was compiled and tested on the
+UWE CSCT Cloud server using QEMU.
