@@ -1,3 +1,4 @@
+#include "input_buffer.h"
 #include "interrupts.h"
 #include "pic.h"
 #include "keyboard.h"
@@ -39,6 +40,8 @@ void interrupt_handler(void)
 {
     u8int scan_code = keyboard_read_scan_code();
     char c = keyboard_scan_code_to_ascii(scan_code);
+    if (c != 0)
+        input_buffer_add(c);
 
     if (c == '\b')
         fb_backspace();

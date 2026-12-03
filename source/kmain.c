@@ -1,3 +1,4 @@
+#include "../drivers/input_buffer.h"
 #include "../drivers/interrupts.h"
 #include "../drivers/frame_buffer.h"
 
@@ -39,4 +40,9 @@ void kmain(void)
     fb_write("Framebuffer test successful!");
     fb_write("\n\nType something:\n");
     interrupts_install_idt();
+    char buffer[128];
+    readline(buffer, sizeof(buffer));
+    fb_write("\nReceived: ");
+    fb_write(buffer);
+    fb_putchar(10);
 }
