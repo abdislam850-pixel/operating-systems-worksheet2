@@ -105,3 +105,85 @@ make run-curses
 ### Acknowledgements
 
 I used lecture materials, Google and YouTube as learning resources throughout this worksheet. I also used ChatGPT to help with code implementation, understanding concepts and troubleshooting errors. All programs were compiled and tested on the UWE CSCT Cloud server.
+
+## Worksheet 2 - Part 2
+
+### Task 1 - Keyboard Input and Interrupts
+
+The keyboard driver reads scan codes from port 0x60 and
+converts them into ASCII characters.
+
+The PIC is remapped and the IDT connects interrupt 33
+to the keyboard interrupt handler.
+
+```c
+u8int scan_code = keyboard_read_scan_code();
+char c = keyboard_scan_code_to_ascii(scan_code);
+```
+
+Keyboard input, Backspace and Enter were tested in QEMU.
+
+![Keyboard input](screenshots/part2_task1_keyboard.png)
+
+### Task 2 - Input Buffering
+
+A circular buffer stores characters received from the keyboard.
+The head and tail variables track where characters are stored
+and retrieved.
+
+The getc() function retrieves a character and waits when the
+buffer is empty. The readline() function collects characters
+until Enter is pressed.
+
+```c
+c = input_buffer[tail];
+tail = (tail + 1) % INPUT_BUFFER_SIZE;
+```
+
+The readline test returned the correct text after using
+Backspace to remove unwanted characters.
+
+![Input buffer test](screenshots/part2_task2_readline.png)
+
+### Task 3 - Interactive Terminal
+
+The terminal displays a prompt, reads user input, separates
+the command from its arguments and executes the command.
+
+The following commands are implemented:
+
+| Command | Function |
+| --- | --- |
+| help | Displays available commands |
+| echo | Displays supplied text |
+| clear | Clears the framebuffer |
+| version | Displays the OS version |
+
+Unknown commands display an error message.
+Empty input returns to the prompt.
+
+```c
+fb_write("tinyos> ");
+readline(line, sizeof(line));
+```
+
+![Terminal commands](screenshots/part2_task3_commands.png)
+
+### Building and Running Part 2
+
+```bash
+make clean && make
+make run-curses
+```
+
+### Limitations
+
+The keyboard supports basic lowercase characters, numbers
+and selected punctuation. The input buffer has a fixed size.
+The framebuffer wraps rather than scrolling.
+
+### Acknowledgements for Part 2
+
+ChatGPT was used to assist with code generation, implementation,
+debugging and explanations. The code was compiled and tested
+on the UWE CSCT Cloud server using QEMU.
